@@ -1,4 +1,4 @@
-# Hyper-V boot loop / WSL2 restart loop on Erying Polestar HM570 (Intel Core i7 11th Gen ES (Erying), CPU 0000 / CPUID 0x806D0)
+# Hyper-V / WSL2 boot loop on Erying Polestar HM570 FIX (Intel Core i7 11th Gen ES (Erying), CPU 0000 / CPUID 0x806D0)
 
 [Português (Brasil)](README.pt-BR.md) · [Investigation](INVESTIGATION.md)
 
