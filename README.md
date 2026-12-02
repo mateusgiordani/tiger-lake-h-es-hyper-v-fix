@@ -1,5 +1,9 @@
 # Hyper-V boot loop / WSL2 restart loop on Erying Polestar HM570 (Intel Core i7 11th Gen ES (Erying), CPU 0000 / CPUID 0x806D0)
 
+[Português (Brasil)](README.pt-BR.md) · [Investigation](INVESTIGATION.md)
+
+**There is no definitive fix. The root cause is still unknown.** The procedure below uses a separate Windows boot entry to get Hyper-V and WSL 2 running on the tested board.
+
 If your Erying / Polestar HM570 with an Intel Core i7 11th Gen ES (Erying) processor (`Genuine Intel(R) CPU 0000 @ 2.60GHz`, CPUID `0x806D0`) reboots when enabling Hyper-V / Virtual Machine Platform, a Hyper-V boot loop or WSL2 restart loop can show up on the first Windows restart. On the tested system, Windows reset early during Hyper-V startup, before sign-in, with no reported blue screen, recorded bugcheck or minidump. Windows recorded Kernel-Power event 41. The exact reset point was not captured. A separate boot entry that bypasses hardware Mode-Based Execution Control (MBEC) let Hyper-V and WSL 2 start while keeping XSAVE, AVX and AVX2 available.
 
 ## TL;DR
@@ -140,9 +144,3 @@ On the tested system, boots with the workaround succeeded before and after a con
 | Erying / Polestar HM570 | AMI `THM570111` | Intel Core i7 11th Gen ES (Erying), `Genuine Intel(R) CPU 0000 @ 2.60GHz`, CPUID `0x806D0` | `26200` recorded on the test system | Hardware MBEC enabled reset during boot. With the fallback, Hyper-V, WSL 2, AVX and AVX2 passed. |
 
 Report a successful or failed test with the [Works on my machine / Doesn't work issue form](.github/ISSUE_TEMPLATE/hardware-report.yml). Include the board model, BIOS version, CPUID, Windows build and what happened. Leave out serial numbers and BitLocker recovery keys.
-
-## Resumo em português
-
-Na Erying / Polestar HM570 testada com o Intel Core i7 11th Gen ES (Erying) (`CPU 0000`, CPUID `0x806D0`), o Windows reiniciava durante o boot do Hyper-V com MBEC por hardware. Com VT-x/VT-d já habilitados, abra o PowerShell como administrador, guarde a chave do BitLocker e suspenda a proteção se aplicável. Execute o setup primeiro em simulação, depois com `-Apply`, e audite a configuração. Agende um único boot pelo fallback, que usa `DISABLEHARDWAREMBEC`, mantém XSAVE e desliga VSM. Confira `HypervisorPresent = True` e inicie uma VM ou uma distribuição WSL 2.
-
-A entrada normal fica como padrão após o setup, com Hyper-V desligado. Se o teste funcionar, você pode tornar o fallback [a entrada padrão](#start-hyper-v-by-default) e iniciar Hyper-V e WSL 2 em todos os boots, com VBS desativado nessa entrada. Para desfazer, inicie pela entrada normal e use o script de remoção. O backup inicial permite restaurar o BCD completo. Alterar o BCD pode impedir o boot ou acionar a recuperação do BitLocker. A causa raiz ainda está em aberto. O procedimento dispensa flash de BIOS e alteração de ACPI.
