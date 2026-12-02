@@ -3,7 +3,10 @@ description: Report whether the Hyper-V boot workaround works on your hardware.
 body:
   - type: markdown
     attributes:
-      value: Leave out serial numbers and BitLocker recovery keys. Redact those values from logs and screenshots before posting.
+      value: |
+        Leave out serial numbers and BitLocker recovery keys. Redact those values from logs and screenshots before posting.
+
+        Você pode responder em português. Remova números de série e chaves de recuperação do BitLocker dos textos, logs e capturas de tela.
   - type: input
     id: board
     attributes:
