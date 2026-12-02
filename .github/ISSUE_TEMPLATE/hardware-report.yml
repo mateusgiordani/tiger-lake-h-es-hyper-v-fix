@@ -1,0 +1,52 @@
+name: Works on my machine / Doesn't work
+description: Report whether the Hyper-V boot workaround works on your hardware.
+body:
+  - type: markdown
+    attributes:
+      value: Leave out serial numbers and BitLocker recovery keys. Redact those values from logs and screenshots before posting.
+  - type: input
+    id: board
+    attributes:
+      label: Motherboard model
+      placeholder: Erying Polestar HM570
+    validations:
+      required: true
+  - type: input
+    id: bios
+    attributes:
+      label: BIOS version
+      placeholder: THM570111
+    validations:
+      required: true
+  - type: input
+    id: cpuid
+    attributes:
+      label: CPU and CPUID signature
+      description: Include the CPU brand string and the family, model and stepping or the hexadecimal CPUID signature.
+      placeholder: Genuine Intel(R) CPU 0000 @ 2.60GHz, 0x806D0
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows edition and OS build
+      description: Copy the edition and OS build from winver.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works on my machine
+        - Doesn't work
+        - Partially works
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: Say whether you used the scripts or BCDEdit, whether Windows reached sign-in, and whether a Hyper-V VM or WSL 2 started. If it failed, include the last screen you saw and any error code.
+    validations:
+      required: true

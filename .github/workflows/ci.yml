@@ -1,0 +1,44 @@
+name: BCD script checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bcd:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Install PowerShell tooling
+        run: |
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.24.0 -Scope CurrentUser -Force
+          Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -SkipPublisherCheck
+      - name: Analyze BCD scripts and tests
+        run: |
+          Import-Module PSScriptAnalyzer -RequiredVersion 1.24.0
+          # These scripts use interactive status output, an explicit -Apply
+          # gate for interactive mutations, and plural names for lists of overrides.
+          $excludedRules = @(
+            'PSAvoidUsingWriteHost',
+            'PSUseShouldProcessForStateChangingFunctions',
+            'PSUseSingularNouns'
+          )
+          $issues = foreach ($path in 'tools/windows/bcd', 'tests/powershell') {
+            Invoke-ScriptAnalyzer -Path $path -Recurse -ExcludeRule $excludedRules
+          }
+          if ($issues) {
+            $issues | Format-Table -AutoSize -Wrap
+            throw 'PSScriptAnalyzer found issues.'
+          }
+      - name: Test BCD scripts with mocked BCDEdit
+        run: |
+          Import-Module Pester -RequiredVersion 5.7.1
+          Invoke-Pester -Path tests/powershell -CI
